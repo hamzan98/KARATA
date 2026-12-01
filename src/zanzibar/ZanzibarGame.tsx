@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import SuitIcon from '../components/SuitIcon';
+import { SettingsButton } from '../components/SettingsMenu';
 import { playGameSound } from '../game/sound';
 import {
   aiChooseCard,
@@ -287,6 +288,7 @@ export default function ZanzibarGame({ onBack }: ZanzibarGameProps) {
         <h1 className="text-lg font-black text-white">Zanzibar Card Game</h1>
       </div>
       <div className="flex items-center gap-2">
+        <SettingsButton />
         {state.phase !== 'menu' && (
           <button
             type="button"
@@ -322,6 +324,7 @@ export default function ZanzibarGame({ onBack }: ZanzibarGameProps) {
     return (
       <div className="relative min-h-screen overflow-hidden bg-slate-950">
         <ZanzibarScenery showLabel />
+        <div className="absolute right-3 top-3 z-30"><SettingsButton /></div>
         <div className="relative z-20 flex min-h-screen items-center justify-center px-4 py-8">
           <div className="w-full max-w-lg rounded-3xl border border-white/15 bg-slate-950/90 p-6 shadow-2xl backdrop-blur-md sm:p-8">
             <div className="text-center">
