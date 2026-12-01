@@ -1,6 +1,7 @@
 import type { Card, GameMode, PlayerId } from '../types/game';
 import { getPlayerName } from '../types/game';
 import PlayingCard from './Card';
+import { useT } from '../settings/i18n';
 
 interface WinnerModalProps {
   winner: PlayerId;
@@ -20,10 +21,14 @@ export default function WinnerModal({
   winningCards = [],
   cardTheme = 'tanzania',
 }: WinnerModalProps) {
+  const t = useT();
   const name = getPlayerName(winner, mode);
   const isCpuWin = mode === 'cpu' && winner === 'player2';
-  const owner = name === 'You' ? 'Your' : `${name}'s`;
-  const cardsLabel = `${owner} last ${winningCards.length > 1 ? 'cards' : 'card'}`;
+  const plural = winningCards.length > 1;
+  const cardsLabel =
+    name === 'You'
+      ? t(plural ? 'win.yourCards' : 'win.yourCard')
+      : t(plural ? 'win.ownerCards' : 'win.ownerCard', { name });
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
@@ -42,15 +47,13 @@ export default function WinnerModal({
         <div className="space-y-2">
           <h2 className="text-2xl font-bold text-white">
             {mode === 'cpu' && winner === 'player1'
-              ? 'You Win!'
+              ? t('win.you')
               : mode === 'cpu' && winner === 'player2'
-                ? 'Computer Wins!'
-                : `${name} Wins!`}
+                ? t('win.computer')
+                : t('win.player', { name })}
           </h2>
           <p className="text-white/55 text-sm">
-            {isCpuWin
-              ? 'Better luck next time — try again!'
-              : 'All cards played. Victory!'}
+            {isCpuWin ? t('win.better') : t('win.victory')}
           </p>
         </div>
 
@@ -76,7 +79,7 @@ export default function WinnerModal({
               shadow-lg transition-all duration-200 hover:-translate-y-0.5
             "
           >
-            Play Again
+            {t('win.again')}
           </button>
           <button
             type="button"
@@ -87,7 +90,7 @@ export default function WinnerModal({
               border border-white/10 transition-colors
             "
           >
-            Main Menu
+            {t('win.menu')}
           </button>
         </div>
       </div>

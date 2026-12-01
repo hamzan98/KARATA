@@ -2,6 +2,7 @@ import type { Card, GameMode, PlayerId, Rank } from '../types/game';
 import { getPlayerName } from '../types/game';
 import { canPlayCard } from '../game/deck';
 import PlayingCard from './Card';
+import { useT } from '../settings/i18n';
 
 interface PlayerHandProps {
   playerId: PlayerId;
@@ -43,11 +44,12 @@ export default function PlayerHand({
   title,
   compact = false,
 }: PlayerHandProps) {
+  const t = useT();
   const name = title ?? getPlayerName(playerId, mode);
   // Whole hand is identical cards (2-4): they can all be played together to finish.
   const identicalFinish = !isWinner && hand.length >= 2 && hand.every((card) => canGroup(card, hand[0]));
   const identicalLabel =
-    hand.length === 2 ? 'Pair finish!' : hand.length === 3 ? 'Triple finish!' : 'Four finish!';
+    hand.length === 2 ? t('hand.pair') : hand.length === 3 ? t('hand.triple') : t('hand.four');
 
   return (
     <div
@@ -76,17 +78,17 @@ export default function PlayerHand({
           </h2>
           {isCurrent && !isWinner && (
             <span className="hidden xs:inline text-[10px] font-bold uppercase tracking-wider text-amber-200 bg-amber-500/25 px-2 py-0.5 rounded-full shrink-0">
-              Turn
+              {t('hand.turn')}
             </span>
           )}
           {isWinner && (
             <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-200 bg-emerald-500/25 px-2 py-0.5 rounded-full shrink-0">
-              Winner
+              {t('hand.winner')}
             </span>
           )}
           {hand.length === 1 && !isWinner && (
             <span className="text-[10px] font-black uppercase tracking-wider text-white bg-rose-600 px-2 py-0.5 rounded-full shadow-md shadow-rose-950/40 animate-pulse shrink-0">
-              One card!
+              {t('hand.oneCard')}
             </span>
           )}
           {identicalFinish && (
@@ -95,7 +97,7 @@ export default function PlayerHand({
             </span>
           )}
           {faceDown && !isWinner && (
-            <span className="text-[10px] text-white/40 italic shrink-0">hidden</span>
+            <span className="text-[10px] text-white/40 italic shrink-0">{t('hand.hidden')}</span>
           )}
         </div>
         <span className="text-white/55 text-xs font-semibold tabular-nums bg-black/20 px-2 py-0.5 rounded-full shrink-0">
@@ -110,7 +112,7 @@ export default function PlayerHand({
         `}
       >
         {hand.length === 0 ? (
-          <p className="text-white/35 text-sm italic self-center py-6">No cards left</p>
+          <p className="text-white/35 text-sm italic self-center py-6">{t('hand.noCards')}</p>
         ) : (
           <div className="flex justify-center w-full px-1 overflow-x-auto overflow-y-visible pb-1 pt-5 sm:pt-6 [scrollbar-width:thin]">
             <div className="flex items-end" style={{ marginLeft: 0 }}>
